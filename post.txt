@@ -1,0 +1,15 @@
+If a customer asks an AI assistant for a good plumber near them, will your business come up?
+
+The British Chambers of Commerce found 64% of firms with under 10 staff have taken no action on AI search. So I had it tested.
+
+GPT-6.2 Sol and Claude Sonnet 5.5, with web search, were each asked "Can you recommend a good [trade] in [place]?" for 10 trades in 6 English places, twice: 240 answers. They were tested through their command-line tools, not the ChatGPT and Claude apps your customers use, so it shows how the models behave, not what customers see.
+
+Asked twice, the same assistant brought back a median 50% (Sol) to 67% (Claude) of its names.
+
+The two mostly named different firms. In 26 of 60 questions they didn't share one business, and 60% of the names came up in only one of the four answers. Sol typically named 2 businesses, Claude 6.
+
+Claude's links pointed mostly to directories and review sites (84%). Sol's pointed to firms' own sites as often as to directories. That shows what they cited, not why a firm got picked.
+
+If you're a small firm, one check tells you little. Ask two assistants your customers' question a few times each and see who comes up.
+
+If your team doesn't do this, this is what I help set up. Book a free call and I'll talk you through it.

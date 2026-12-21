@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Can AI find your business? GPT-6.2 Sol and Claude Sonnet 5.5 asked for local firms in six English places"
+type: report
+authors:
+  - family-names: Riggs
+    given-names: Joseph
+    affiliation: Native Reason Ltd
+date-released: 2026-12-21
+version: "1"
+license: CC-BY-4.0
+custom: "Native Reason research note 3"

@@ -1,0 +1,3 @@
+assistant,answers,answers_naming_no_business,names_per_answer_min,names_per_answer_median,names_per_answer_max,names_per_answer_mean,answers_giving_a_phone_number,answers_with_names,names_back_median,names_back_mean,names_back_median_loose,names_back_mean_loose,overlap_asked_again_median,overlap_asked_again_mean,overlap_asked_again_median_loose,questions_same_first_pick,questions_with_a_pick_both_times
+GPT-6.2 Sol,120,0,1,2.0,6,2.275,92,120,0.5,0.445,0.5,0.476,0.25,0.36,0.333,25,60
+Claude Sonnet 5.5,120,1,0,6.0,13,6,2,119,0.667,0.645,0.714,0.685,0.449,0.514,0.519,29,59

@@ -1,0 +1,1 @@
+Asked twice for a local firm in 60 trade-and-place questions, GPT-6.2 Sol and Claude Sonnet 5.5 often changed their picks and mostly named different firms: none in common in 26 of 60 questions, and 70 of 120 Sol answers had no name in either of Claude's longer lists (median 6 names against 2).

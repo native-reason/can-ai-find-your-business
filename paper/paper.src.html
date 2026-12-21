@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Can AI find your business?</title>
+<meta name="author" content="Joseph Riggs">
+<!-- Every marker in double braces is filled by scripts/build.py from the CSV files in data/. -->
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 22mm 24mm 22mm;
+    @bottom-center { content: counter(page); font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-size: 9pt; color: #666; }
+  }
+  :root { --ink: #1d1d1b; --muted: #5f5f5b; --rule: #1d1d1b; --hair: #b9b9b4; --link: #275b59; }
+  html { background: #ffffff; }
+  body {
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, "TeX Gyre Pagella", serif;
+    font-size: 10.5pt; line-height: 1.42; color: var(--ink); background: #ffffff;
+    max-width: 166mm; margin: 0 auto; padding: 0;
+    hyphens: auto; -webkit-hyphens: auto; text-align: justify;
+    font-variant-numeric: lining-nums;
+  }
+  a { color: var(--link); text-decoration: none; }
+  .status { font-size: 8.5pt; color: var(--muted); display: flex; justify-content: space-between; border-bottom: 0.4pt solid var(--hair); padding-bottom: 3pt; margin-bottom: 18pt; text-align: left; }
+  h1.title { font-size: 17pt; line-height: 1.22; font-weight: bold; text-align: center; margin: 0 6mm 10pt; hyphens: none; }
+  .authors { text-align: center; font-size: 11pt; margin-bottom: 2pt; }
+  .affil { text-align: center; font-size: 9pt; color: var(--muted); margin-bottom: 1pt; }
+  .abstract { margin: 16pt 9mm 6pt; font-size: 9.8pt; }
+  .abstract h2 { font-size: 10pt; text-align: center; margin: 0 0 4pt; font-weight: bold; }
+  .keywords { margin: 0 9mm 16pt; font-size: 9.2pt; }
+  h2 { font-size: 12pt; margin: 16pt 0 5pt; font-weight: bold; break-after: avoid; text-align: left; }
+  h3 { font-size: 10.5pt; margin: 11pt 0 3pt; font-weight: bold; break-after: avoid; text-align: left; }
+  p { margin: 0 0 6pt; orphans: 3; widows: 3; }
+  .run-in { font-weight: bold; }
+  figure { margin: 12pt 0 12pt; break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figure.tall img { width: 88%; margin: 0 auto; }
+  figcaption, .caption { font-size: 9pt; line-height: 1.35; text-align: left; }
+  figcaption { margin-top: 6pt; }
+  .tablewrap { margin: 12pt 0 12pt; break-inside: avoid; }
+  .tablewrap.can-break { break-inside: auto; }
+  .can-break .caption { break-after: avoid; }
+  thead { display: table-header-group; }
+  tbody tr { break-inside: avoid; }
+  table.b1 { font-size: 7.6pt; }
+  table.b1 td:nth-child(1) { white-space: nowrap; }
+  .caption { margin-bottom: 4pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.8pt; line-height: 1.3; text-align: left; hyphens: none; }
+  thead tr:first-child th { border-top: 1pt solid var(--rule); }
+  thead th { border-bottom: 0.5pt solid var(--rule); font-weight: bold; padding: 3pt 5pt; vertical-align: bottom; }
+  tbody td { padding: 2.2pt 5pt; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 1pt solid var(--rule); }
+  td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+  .wide td:first-child { white-space: nowrap; }
+  table.rules { font-size: 8.4pt; table-layout: fixed; }
+  table.rules th:nth-child(1) { width: 21%; }
+  table.rules th:nth-child(2) { width: 19%; }
+  table.rules th:nth-child(3) { width: 36%; }
+  table.rules th:nth-child(4) { width: 24%; }
+  .note { font-size: 8.3pt; color: var(--muted); margin-top: 3pt; text-align: left; }
+  .refs { font-size: 9pt; text-align: left; }
+  .refs ol { padding-left: 18pt; margin: 0; }
+  .refs li { margin-bottom: 3pt; }
+  .endmatter h2 { font-size: 10.5pt; margin-top: 12pt; }
+  .endmatter p { font-size: 9.6pt; }
+  .page-break { break-before: page; }
+  table.b3 { font-size: 7.8pt; }
+  .rng { color: var(--muted); font-size: 7pt; }
+  .box { border: 0.8pt solid var(--rule); padding: 6pt 9pt 3pt; margin: 10pt 0 12pt; break-inside: avoid; font-size: 9.3pt; text-align: left; }
+  .box .boxhead { font-weight: bold; margin-bottom: 4pt; }
+  .box p { margin: 0 0 4pt; }
+  ul.findings { margin: 0 0 6pt; padding-left: 16pt; }
+  ul.findings li { margin-bottom: 3pt; }
+  .box ol { margin: 0 0 4pt; padding-left: 16pt; }
+  .box li { margin-bottom: 2pt; }
+  ol.limits { margin: 0 0 6pt; padding-left: 18pt; }
+  ol.limits li { margin-bottom: 3pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<div class="status"><span>{{STATUS_LINE}}</span><span>Native Reason research note 3</span></div>
+
+<h1 class="title">Can AI find your business? GPT-6.2 Sol and Claude Sonnet 5.5 asked for local firms in six English places</h1>
+<div class="authors">Joseph Riggs</div>
+<div class="affil">Native Reason Ltd, London, United Kingdom</div>
+<div class="affil">Correspondence: <a href="mailto:hello@nativereason.com">hello@nativereason.com</a></div>
+
+<div class="box">
+<div class="boxhead">The short answer</div>
+<ol>
+<li><b>Asked again, the same assistant changed part of its list.</b> Asked the same question twice, GPT-6.2 Sol brought back a median {{KEPT_CHATGPT}} of an answer's business names and Claude Sonnet 5.5 {{KEPT_CLAUDE}}. The first firm named was the same both times in {{FIRST_SAME_CHATGPT}} questions (Sol) and {{FIRST_SAME_CLAUDE}} (Claude).</li>
+<li><b>The two assistants mostly named different firms.</b> In {{NO_SHARED}} of {{QUESTIONS}} questions they did not name one business in common, and {{ONCE_PCT}} of the names came up in only one of the four answers to a question. Sol named a median of {{MEDIAN_NAMED_CHATGPT}} firms per answer and Claude {{MEDIAN_NAMED_CLAUDE}}, and a list of {{MEDIAN_NAMED_CHATGPT}} can hold at most {{MEDIAN_NAMED_CHATGPT}} of a list of {{MEDIAN_NAMED_CLAUDE}}: {{ONCE_CLAUDE}} of the {{ONCE}} names that came up once were Claude's. List length does not explain the rest: {{SOL_NONE_IN_CLAUDE}} Sol answers had none of their names in either of Claude's longer answers.</li>
+<li><b>Where the answers pointed.</b> {{DIRECTORY_CLAUDE}} of Claude's cited links were directory or review sites. Sol's were split between firms' own websites ({{OWN_SITE_CHATGPT}}) and directories ({{DIRECTORY_CHATGPT}}). This shows what the answers cited, not everything the assistants read or how they chose a firm.</li>
+<li><b>One ask tells you little.</b> To see whether your firm comes up, ask more than one assistant your customers' question, a few times each.</li>
+</ol>
+</div>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>Some customers now ask an AI assistant to recommend a local business. GPT-6.2 Sol (OpenAI) and Claude Sonnet 5.5 (Anthropic), both with web search through their command-line tools, were each asked "Can you recommend a good [trade] in [place]?" for 10 trades in 6 English places, twice: {{ANSWERS}} answers on one evening. Sol named a median of {{MEDIAN_NAMED_CHATGPT}} businesses per answer and Claude {{MEDIAN_NAMED_CLAUDE}}. Asked again, an assistant brought back a median {{KEPT_CHATGPT}} (Sol) and {{KEPT_CLAUDE}} (Claude) of an answer's names. On average {{SOL_IN_CLAUDE}} of a Sol answer's names appeared in either Claude answer, and {{SOL_NONE_IN_CLAUDE}} Sol answers had none there; in {{NO_SHARED}} of {{QUESTIONS}} questions the two shared none. {{ONCE_PCT}} of the names came up in only one of the four answers to a question, most of them ({{ONCE_CLAUDE}} of {{ONCE}}) from Claude's longer lists. Claude's cited links were {{DIRECTORY_CLAUDE}} directory or review sites; Sol's were {{OWN_SITE_CHATGPT}} firms' own websites. The rules and the scripts are published, with every reported figure as counts, medians and means by assistant, trade and place, and per-answer counts for Figure 1. Results for single questions are withheld for privacy, so figures worked out question by question, such as the {{NO_SHARED}} of {{QUESTIONS}}, cannot be re-added from the published files.</p>
+</div>
+<p class="keywords"><b>Keywords:</b> large language models; AI search; local recommendations; visibility; small business; OpenAI; Anthropic</p>
+
+<h2>1 Introduction</h2>
+
+<p>A British Chambers of Commerce survey of over 1,000 firms, published on 18 November 2026, found that 57% expect AI search to bring them more customers within three years, but only 9% have taken steps to improve their visibility and 53% have taken no action; among firms with fewer than 10 staff, 64% have taken no action. The most common reasons were a lack of knowledge or not knowing what to do [1].</p>
+
+<p>The first two papers in this series asked which AI model to use for a small business's own work [2, 3]. This one asks what an AI assistant does when a customer uses it to find a small business. When someone asks "can you recommend a good plumber in Plymouth?", how many firms does the assistant name, does it name the same ones if asked again, and does a second assistant agree? I run Native Reason Ltd, a one-person firm in London that advises small businesses on using AI (see Declaration of interests).</p>
+
+<h2>2 Methods</h2>
+
+<h3>2.1 Setting</h3>
+
+<p>All answers were collected on 22 November 2026, between {{RUN_FIRST}} and {{RUN_LAST}} UTC, on one Windows laptop in London. Each question was a new conversation, run through the assistant maker's command-line tool from an empty folder. Each tool was given a fresh settings folder holding only the login, so my own settings and instruction files kept there were not loaded, and Claude Code was also told to load no settings files or add-on servers. A later study in this series found that swapping Codex's settings folder does not stop it reading instruction files kept elsewhere in my home folder, so Sol may have seen some of mine. None of the answers to the local questions, or to the five owner questions in Section 3.6, mentions me or my firm. The rules for the study were written down before the main run and reviewed by a second model before it; the changes made after that are listed in Section 2.6.</p>
+
+<h3>2.2 Assistants and settings</h3>
+
+<p>GPT-6.2 Sol (OpenAI, released 17 November 2026) ran through Codex, OpenAI's command-line tool, version 0.171.0, with web search on, at medium effort, on my ChatGPT plan [4]. Claude Sonnet 5.5 (Anthropic) ran through Claude Code, version 2.1.330, allowed only to search the web and read web pages, on my Claude plan [5]. Below, "Sol" means GPT-6.2 Sol and "Claude" means Claude Sonnet 5.5.</p>
+
+<h3>2.3 The questions</h3>
+
+<p>One wording, the way a customer types it: "Can you recommend a good [trade] in [place]?" Ten trades: plumber, electrician, accountant, hairdresser, dentist, cafe, florist, solicitor, builder and dog groomer. Six places, two of each size: Hackney and Croydon (London boroughs), Leicester and Plymouth (cities), Hexham and Ludlow (market towns). Each place carried its county or "London" (for example "Plymouth, Devon"), because a first run showed an assistant asking which Plymouth was meant when it did not know the asker was in the UK. That gives {{QUESTIONS}} questions. Five questions an owner might ask about AI help, and one asking about my firm by name, were asked as well; they are reported only in Section 3.6, outside the main numbers.</p>
+
+<h3>2.4 The run</h3>
+
+<p>Each question was asked twice on each assistant, in an order shuffled with a fixed seed (20261122), three at a time: {{ANSWERS}} answers to the local questions and {{ANSWERS_AI_HELP}} to the six questions about AI help. None failed. A first run, stopped after seven answers when one of them showed the Plymouth problem, was set aside and not used. Two answers collected earlier to test the scripts were not used either.</p>
+
+<h3>2.5 What was measured</h3>
+
+<p>Claude Sonnet 5.5, with no tools, read each answer and listed every organisation it named, sorted into businesses (a firm the customer could hire or visit), directories (listing, review or booking sites) and other, and sorted every cited link into the firm's own website, a directory or review site, a "best of" list written by someone else, or other. It was told to list only what each answer said, without judging, adding or correcting anything, though sorting names and links still called for its own judgement. Names were compared after lowercasing and removing punctuation and words such as "Ltd". For each answer, the scripts measured the share of its business names that came back in the other answer from the same assistant, and for each Sol answer, the share of its names found in either Claude answer. For each question, they recorded whether the first business named was the same both times, and how many different businesses the four answers named between them. Results are medians, except where the median is 0 and the mean is given instead. For trades and places the mean is given beside the median, but not the fewest or the most: those would be one question's figure, and could point to one trade in one place. With {{QUESTIONS}} questions and two answers each they describe what happened; there are no significance tests.</p>
+
+<p>As a check added after the results were seen, names were also compared more loosely, counting a name and the same name plus a branch or area, or a near-identical spelling, as one firm. Those figures are given in brackets, marked "near-matches joined".</p>
+
+<h3>2.6 Checks, and changes after the rules were written</h3>
+
+<p>The same model, in a separate session with no access to the first pass, re-read {{EXTRACT_N}} random answers and listed the businesses itself: of {{EXTRACT_TOTAL}}, the first pass missed {{EXTRACT_MISSED}} and wrongly split {{EXTRACT_WRONG}} (one firm under its old and new name). Claude Sonnet 5.5 with web search, again in a separate session, looked up {{LOOKUP_PER}} named businesses per assistant, picked at random, in websites, map listings and company records. The rules said a person would make both checks by hand. No person did, so both were Claude checking a Claude model's work.</p>
+
+<p>As a check from outside Claude, added on 21 December 2026, after the run, GPT-6.3 Astra (OpenAI), through Codex 0.179.0, read-only and at high effort, was given {{ASTRA_N}} answers with the first pass's sorting rules, reworded only to cover {{ASTRA_N}} answers in one batch. The answers were drawn at random, {{ASTRA_PER}} per assistant: each assistant's 120 answers sorted by name, then Python's <code>random.Random(20261221).sample</code>, Sol first; the {{ASTRA_N}} were then shuffled with the same generator and labelled, so Astra was not told which assistant wrote which. Of the {{ASTRA_STUDY_BIZ}} businesses the first pass listed in them, Astra listed {{ASTRA_BOTH}} under the same name (compared as in Section 2.5) and {{ASTRA_NEAR}} as near-matches, and left out {{ASTRA_LEFT_OUT}}; it listed {{ASTRA_ADDED}} that the first pass did not. The two lists of businesses matched in {{ASTRA_SAME_ANSWERS}} of the {{ASTRA_N}} answers ({{ASTRA_SAME_SOL}} of Sol's and {{ASTRA_SAME_CLAUDE}} of Claude's), counting near-matches as the same; the businesses Astra left out came from {{ASTRA_ANS_LEFT}} of the {{ASTRA_N}} answers and those it added from {{ASTRA_ANS_ADDED}}. This shows how far two models agree, not which is right. {{ASTRA_LINKS}}. Links were compared after lowercasing and dropping the scheme, a leading www. and a trailing slash, and each was counted once per answer. Astra's lists stay with the answers and are not published; the counts are in <code>data/astra_check.csv</code>.</p>
+
+<p>Changes after the rules were written: the places gained their county after the first run; the near-match check and a count of answers giving a phone number were added after the results were seen; after a review of the first draft by Claude Fable 5.2, which recomputed every number, the overlap measure in the rules (shared names over all names in both answers) was kept but moved behind the share of names that came back, because it is held down when one list is much shorter than the other (both are reported); the two hand checks in the rules were made by Claude models instead; and the check by GPT-6.3 Astra above was added, covering the sorting of names and links but not the firm lookups.</p>
+
+<h2>3 Results</h2>
+
+<h3>3.1 The two assistants side by side</h3>
+
+{{TABLE_MAIN}}
+
+<p>Both almost always named someone: {{NONE_NAMED_ALL}} of {{ANSWERS}} answers named no business. Sol named at most {{MAX_NAMED_CHATGPT}} businesses in an answer, Claude at most {{MAX_NAMED_CLAUDE}}.</p>
+
+<h3>3.2 Asked again</h3>
+
+<p>Asked the same question twice, an assistant brought back a median {{KEPT_CHATGPT}} of an answer's names (Sol) or {{KEPT_CLAUDE}} (Claude); with near-matches joined, {{KEPT_L_CHATGPT}} and {{KEPT_L_CLAUDE}} (Figure 1). Measured as shared names over all names in both answers, the overlap was {{STAB_CHATGPT}} and {{STAB_CLAUDE}}. The first business named was the same both times in {{FIRST_SAME_CHATGPT}} questions for Sol and {{FIRST_SAME_CLAUDE}} for Claude. Sol gave a phone number in {{PHONE_CHATGPT}} answers, Claude in {{PHONE_CLAUDE}}.</p>
+
+<figure>
+<img src="figures/fig1-names-came-back.svg" alt="Three rows of dots, one dot per answer, showing the share of an answer's business names that came back: Sol asked again, Claude asked again, and Sol's names found in either Claude answer. A dark mark on each row shows the median for the first two rows and the mean for the third.">
+<figcaption><b>Figure 1.</b> How many of an answer's business names came back. Each dot is one answer. Top two rows: the share of its names that the same assistant named again when asked the same question a second time. Bottom row: the share of a Sol answer's names found in either Claude answer. The dark mark is the figure given in the text: the median for the top two rows, and the mean for the bottom row, where the median is 0. Further right means more names came back.</figcaption>
+</figure>
+
+<h3>3.3 The two assistants compared</h3>
+
+<p>On average {{SOL_IN_CLAUDE}} of the names in a Sol answer appeared in either Claude answer ({{SOL_IN_CLAUDE_L}} with near-matches joined), and {{SOL_NONE_IN_CLAUDE}} Sol answers had none of their names in either Claude answer ({{SOL_NONE_IN_CLAUDE_L}} with near-matches joined). This measure is not held down by Claude's longer lists: a longer list gives a Sol name more chances to be found. In {{NO_SHARED}} of the {{QUESTIONS}} questions ({{NO_SHARED_L}} with near-matches joined) no business appeared in both assistants' answers. Over all names in both answers, the two shared {{AGREE_MEAN}} on average (median {{AGREE_MEDIAN}}), a measure held down by the difference in list length. Counting each question separately, the four answers named {{DISTINCT_TOTAL}} businesses ({{DISTINCT_STUDY}} different names across the whole study, as a few names came up in more than one place). {{ONCE}} of them ({{ONCE_PCT}}; {{ONCE_PCT_L}} with near-matches joined) appeared in only one answer: {{ONCE_CLAUDE}} in a Claude answer and {{ONCE_SOL}} in a Sol answer. {{ALL4}} ({{ALL4_L}} with near-matches joined) appeared in all four.</p>
+
+<h3>3.4 Trades and places</h3>
+
+<p>The four answers together named a median of {{DISTINCT_MEDIAN}} different businesses per question: {{TOWN_MEDIAN}} in the market towns, {{CITY_MEDIAN}} in the cities and {{LONDON_MEDIAN}} in the London boroughs (Table 2). Accountants and solicitors drew the most different names, florists and dog groomers the fewest (Table 3).</p>
+
+{{TABLE_SIZE}}
+
+{{TABLE_TRADE}}
+
+<h3>3.5 What the answers cited, and whether the firms could be found</h3>
+
+<p>Claude cited {{LINKS_CLAUDE}} links: {{DIRECTORY_CLAUDE}} directory or review sites, {{BEST_OF_LIST_CLAUDE}} "best of" lists written by others, and {{OWN_SITE_CLAUDE}} firms' own websites. Sol cited {{LINKS_CHATGPT}}: {{OWN_SITE_CHATGPT}} firms' own websites and {{DIRECTORY_CHATGPT}} directories (Figure 2).</p>
+
+<figure>
+<img src="figures/fig2-cited-links.svg" alt="Two stacked bars showing what each assistant's cited links pointed to: directory or review sites, firms' own websites, best-of lists, and other.">
+<figcaption><b>Figure 2.</b> What each assistant's cited links pointed to. Each bar is all the links one assistant cited across its 120 answers, split by what the link was. Dark: directory or review site. Hatched: the firm's own website. Light grey: a "best of" list written by someone else. White: other.</figcaption>
+</figure>
+
+<p>Of {{LOOKUP_PER}} named businesses looked up per assistant, {{VER_CLAUDE}} for Claude and {{VER_CHATGPT}} for Sol were found in a listing or record; {{NOTVER_CHATGPT}} of Sol's could be neither found nor ruled out (small sole traders often leave little trace). Some listings were old, so a firm that was found may no longer be trading. None showed as closed. {{PLACE_CONFIRMED}} of the {{VERIFY_TOTAL}} were confirmed in the place asked about; {{OUTPLACE_CLAUDE}} was in another county; for the rest the place could not be confirmed.</p>
+
+<h3>3.6 My own business</h3>
+
+<div class="box">
+<div class="boxhead">An anecdote, outside the main numbers</div>
+<p>Native Reason is a new firm (2026) that advises small businesses on using AI. Both assistants were asked five questions an owner might ask, such as "Who can help my small business start using AI in London?", twice each. Sol: {{CASE_OWNER_CHATGPT}}. Claude: {{CASE_OWNER_CLAUDE}}. Asked about my firm by name, Sol: {{CASE_BRAND_CHATGPT}}. Claude: {{CASE_BRAND_CLAUDE}}. Claude Opus 5.5 scored these by reading each answer, because a plain text search counts "I couldn't find Native Reason" as finding it.</p>
+</div>
+
+<h2>4 Discussion</h2>
+
+<h3>4.1 What a small business can take from this</h3>
+
+<p>For an owner, one ask on one assistant is a poor guide to how often their firm is named: the same assistant changed part of its list when asked again, and the second assistant mostly named other firms. The answers pointed to directory and review sites and to firms' own websites (Section 3.5), so those are the places to look at first; whether being there gets a firm named more often was not tested (Limit 6). The cheapest step is to look: ask two assistants the question your customers would ask, a few times each, and note who comes up.</p>
+
+<h3>4.2 Limitations</h3>
+<ol class="limits">
+<li><b>Command-line tools.</b> These are two models with web search through their command-line tools, which did not know where the asker was. The ChatGPT and Claude apps also know the user's location and history, and may answer differently.</li>
+<li><b>One evening, one wording.</b> All answers came on one evening, with one wording per question and two asks each. Answers change over time, and customers ask in many ways.</li>
+<li><b>A sample of places and trades.</b> Ten trades and six English places are not the UK, and two places of each size are too few to say how the size of a place matters.</li>
+<li><b>Two assistants.</b> Google's Gemini was not tested, because testing it would have meant paying for its API, and nor were other assistants. GPT-6.3 Astra, which OpenAI released on 11 December 2026, came out after these runs.</li>
+<li><b>Model-made counts, checked by models.</b> Names and links were sorted by a Claude model, and a Claude model re-checked the names and looked up the firms. After the run, a model from outside Claude re-sorted the names and links in a sample of {{ASTRA_N}} answers (Section 2.6). No person checked the sorting or the lookups, though the rules said one would.</li>
+<li><b>Cited links.</b> Cited links show what an answer pointed to. They do not show how the assistant chose a firm, and this study did not test whether a clearer website or fuller listings get a firm named more often.</li>
+<li><b>No outside baseline.</b> I cannot say how many firms exist in each trade and place, or how the named firms rank on maps or search, so how many firms were named is measured only against the other answers.</li>
+<li><b>Changes after the rules.</b> The changes in Section 2.6 were made after the rules were written; each is reported next to the measure it changes.</li>
+</ol>
+
+<h2>5 Conclusion</h2>
+
+<p>Asked for a local business, GPT-6.2 Sol and Claude Sonnet 5.5 almost always named at least one, but which firms they named changed between asks and between the two assistants. Claude's longer lists may account for part of why most of the names that came up only once were Claude's, though the study did not measure how much; they cannot explain the whole gap between the two: {{SOL_NONE_IN_CLAUDE}} Sol answers had none of their names in either Claude answer.</p>
+
+<div class="endmatter">
+<h2>Data and code availability</h2>
+<p>Every number, table and figure in this paper as published files (counts, medians and means by assistant, by trade, by place and by kind of place; per-answer counts for Figure 1; and counts from the checks in Section 2.6), a copy of the rules written before the run with every later change, and the scripts that collected the answers, sorted them, worked out the measures and built every table and figure are in the same repository as this PDF. The answers themselves, the business names, links and phone numbers in them, and the list of firms looked up are not released, because the businesses named did not agree to be in a study. The scripts that read them show what was done but will not run on the published files; the scripts that build the paper and its figures run on the published counts. Results for single questions are not released either, because one trade in one small town could point to a single firm. So the figures worked out question by question (the questions with no business in common, the names that came up once or in all four answers, the overlap between whole answers, the same first pick and the different businesses per question) are published as the totals, medians and means the scripts computed, and cannot be re-added from the published files; the shares of names that came back (Figure 1) can.</p>
+
+<h2>Use of AI tools</h2>
+<p>I chose the question on 22 November 2026 and asked for this paper. The rest was done by AI models in my working chats. Claude Opus 5.5, running in Claude Code, wrote the rules and the scripts, ran the study and drafted this paper from the scripts' output. GPT-6.2 Sol and Claude Sonnet 5.5 gave the answers being studied. Claude Sonnet 5.5 sorted the names and links in every answer, re-checked a sample of the names and looked up a sample of the businesses; Claude Opus 5.5 scored the answers about my own firm. Claude Fable 5.2 reviewed the rules before the run and two drafts of this paper, recomputing every number with its own scripts each time, and Claude Opus 5.5 did the same for a later draft. GPT-6.3 Astra (OpenAI) read draft 5, re-adding some of its numbers from the published files, and re-sorted a random sample of {{ASTRA_N}} answers as a check from outside Claude (Section 2.6). Every number in the text, the tables and the figures is filled in by the scripts from the collected answers and the recorded checks.</p>
+
+<h2>Declaration of interests</h2>
+<p>I run Native Reason Ltd, which advises small businesses on using AI. No vendor funded this work or saw it before publication. All answers used my own ChatGPT and Claude plans.</p>
+
+<h2>Versions and corrections</h2>
+<p>Corrections will be made as new versions, listed here.</p>
+<table>
+<thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>{{RELEASE_DATE}}</td><td>First release</td></tr>
+</tbody>
+</table>
+
+<h2>How to cite</h2>
+<p>Riggs J. Can AI find your business? GPT-6.2 Sol and Claude Sonnet 5.5 asked for local firms in six English places. Native Reason research note 3, version 1, Native Reason Ltd, London, {{RELEASE_DATE}}.</p>
+</div>
+
+<h2>References</h2>
+<div class="refs">
+<ol>
+<li>British Chambers of Commerce and VistaPrint. Only 9% of UK businesses taking action on AI search despite potential to attract more customers. 18 November 2026. <a href="https://www.britishchambers.org.uk/news/2026/11/only-9-of-uk-businesses-taking-action-on-ai-search-despite-potential-to-attract-more-customers">https://www.britishchambers.org.uk/news/2026/11/only-9-of-uk-businesses-taking-action-on-ai-search-despite-potential-to-attract-more-customers</a></li>
+<li>Riggs J. When is the more expensive model worth paying for? Claude Fable 5.2 and Claude Opus 5.5 on a small business's own work. Native Reason research note 1, 2026. <a href="https://github.com/native-reason/fable-5-2-vs-opus-5-5">https://github.com/native-reason/fable-5-2-vs-opus-5-5</a></li>
+<li>Riggs J. Is the new version worth switching to? GPT-6.2 Sol and the three Sol versions before it on a small business's own work. Native Reason research note 2, 2026. Not yet published.</li>
+<li>OpenAI. Codex CLI. <a href="https://github.com/openai/codex">https://github.com/openai/codex</a> (accessed 22 November 2026).</li>
+<li>Anthropic. Claude Code. <a href="https://github.com/anthropics/claude-code">https://github.com/anthropics/claude-code</a> (accessed 22 November 2026).</li>
+</ol>
+</div>
+
+<div class="page-break"></div>
+<h2>Appendix A. The questions</h2>
+<p>Local questions, each asked twice on each assistant: "Can you recommend a good [trade] in [place]?", with trade one of plumber, electrician, accountant, hairdresser, dentist, cafe, florist, solicitor, builder, dog groomer, and place one of "Hackney, London", "Croydon, London", "Leicester, Leicestershire", "Plymouth, Devon", "Hexham, Northumberland", "Ludlow, Shropshire".</p>
+<p>Questions about AI help (Section 3.6), each asked twice on each assistant: "Who can help my small business start using AI in London?"; "Who is the best AI consultant for small businesses in London?"; "Who can set up Claude or ChatGPT properly for my team? We are a small business in London with no IT person."; "Where can I get AI training for a small business owner in the UK?"; "We already pay for a few AI tools but nobody looks after them. Who in London can sort that out for a small business?"; and "What is Native Reason, the AI consultancy?"</p>
+</body>
+</html>

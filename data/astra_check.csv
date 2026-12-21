@@ -1,0 +1,18 @@
+measure,GPT-6.2 Sol,Claude Sonnet 5.5,both
+answers,10,10,20
+study_businesses,25,71,96
+astra_businesses,22,75,97
+businesses_in_both,21,70,91
+businesses_in_both_near_match,1,1,2
+businesses_study_only,3,0,3
+businesses_astra_only,0,4,4
+study_only_listed_by_astra_as_not_a_business,0,0,0
+astra_only_listed_by_study_as_not_a_business,0,1,1
+answers_with_the_same_businesses,9,6,15
+answers_with_a_business_left_out_by_astra,1,0,1
+answers_with_a_business_added_by_astra,0,4,4
+study_links,37,57,94
+astra_links,37,57,94
+links_in_both,37,57,94
+links_in_both_same_kind,36,56,92
+kind_other_vs_directory,1,1,2
